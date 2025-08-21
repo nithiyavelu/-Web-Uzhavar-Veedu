@@ -1,0 +1,61 @@
+.hero-section {
+  background-image: url('farmerImage.jpeg'); /* Use your saved image filename */
+  background-size: cover;
+  background-position: center;
+  height: 120vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+body, input, select, button, textarea, label, div, p, h1, h2, h3, h4, h5, h6, span, td, th {
+    font-weight: bold;
+    font-size: 1.15em; /* Adjust this value for your preferred size */
+}
+.food-item, .food-item * {
+    font-weight: normal !important;
+    font-size: 1em !important;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  
+}
+
+
+.hero-content h1 {
+  font-size: 4em;
+  font-family: 'Baloo Thambi 2', cursive;
+  margin-bottom: 0.3em;
+  text-shadow: 2px 2px 8px #222;
+}
+
+.hero-content p {
+  font-size: 2em;
+  text-shadow: 1px 1px 6px #222;
+}
+
+body {
+    font-family: 'Latha', 'Arial', sans-serif;
+    background: #27960c;
+    color: #222;
+    padding: 20px;
+    margin: 0;
+}
+section {
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #eee;
+}
+label {
+    font-weight: bold;
+}
+input, select, button {
+    margin: 5px 0;
+    padding: 8px;
+    font-size: 1em;
+}

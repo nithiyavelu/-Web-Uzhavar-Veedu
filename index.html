@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>உழவர் வீடு</title>
+    <link rel="stylesheet" href="style.css">
+     <link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+<div class="hero-section">
+  
+</div>
+
+    <!-- Crop Info & Suitability -->
+    <section>
+    <label for="cropSearch">பயிர் பெயர் தேடல்:</label>
+    <input type="text" id="cropSearch" placeholder="எகா: கோதுமை, அரிசி">
+    <div id="cropDetails"></div>
+    <!-- Place this after your three input boxes, before the <div id="cropDetails"> or careGuide -->
+<button id="showInfoBtn" style="margin:10px 0; background:oklab(57.525000000000006% -0.11726 0.08456); color:#fff; padding:8px 20px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">
+    தகவல் பெறுங்கள்
+</button>
+</section>
+
+    <!-- Voice to Text Tamil Search -->
+    <section>
+        <label>தமிழில் தேடுங்கள்:</label>
+        <input type="text" id="voiceSearch" placeholder="பயிர் பெயரை சொல்லுங்கள்...">
+        <button id="micBtn">🎤</button>
+        <div id="searchResult"></div>
+        <button id="searchBtn" style="margin:10px 0; background:#298d22; color:#fff; padding:8px 20px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">
+            தேடுங்கள்
+    </section>
+
+    <!-- Camera Crop Disease Detector -->
+    <section id="diseaseDetectorSection" style="text-align:center; margin: 30px 0;">
+    <h3>உங்கள் பயிரின் நோயை கண்டறிக</h3>
+    <div style="display:flex; justify-content:center; align-items:center; gap:30px; margin-bottom:20px;">
+        <div>
+            <img src="https://up.yimg.com/ib/th/id/OIP.-ZU8-dBx7LnHNrepuWvN1AHaGc?pid=Api&rs=1&c=1&qlt=95&w=131&h=113" alt="Leaf" width="48"><br>
+            <span>புகைப்படம் எடுங்கள்</span>
+        </div>
+        <span style="font-size:2em;">&#8594;</span>
+        
+        <div>
+            <img src="https://tse3.mm.bing.net/th/id/OIP.t1NpyhaiL4gouIOOsF6z0AHaHa?pid=Api&P=0&h=180" alt="Medicine" width="48"><br>
+            <span>நோயைக் கண்டறி</span>
+        </div>
+    </div>
+    <input type="file" id="cropImage" accept="image/*" style="margin-bottom:10px;">
+    <br>
+    <button id="detectBtn" style="background:#19af44;color:#fff;padding:10px 30px;border:none;border-radius:25px;font-size:1.1em;cursor:pointer;">நோயைக் கண்டறி</button>
+    <div id="diseaseResult" style="margin-top:20px; font-size:1.5em; font-weight:bold;">வரும் விரைவில்...</div>
+</section>
+    <!-- Natural Treatment Suggestions -->
+    <section>
+        <label>இயற்கை தீர்வு:</label>
+    <div id="treatmentSuggestion"></div>
+    <button id="getSolutionBtn" style="margin-top:10px; background:#1fb249; color:#fff; padding:8px 20px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">
+        தீர்வை பெறுங்கள்
+    </button>
+    <div id="solutionResult" style="margin-top:15px; font-size:1.2em; font-weight:bold;"></div>
+    </section>
+
+    <!-- Crop Care Guide & Notifications -->
+    <section>
+        <label>பயிர் பராமரிப்பு வழிகாட்டி:</label>
+        <input type="text" id="cropGuideSearch" placeholder="எகா: கோதுமை, அரிசி">
+        <div id="careGuide"></div>
+        <div id="notification"></div>
+        <button id="careGuideBtn" style="margin:10px 0; background:#17a82a; color:#fff; padding:8px 20px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">
+            வழிகாட்டி பெறுங்கள்
+    </section>
+    <section>
+    <h3>விற்பனைக்கு உள்ள பொருட்கள்:</h3>
+    <div id="productList"></div>
+    <div id="cart" style="margin-top:20px; font-weight:bold;"></div>
+</section>
+    
+    <script src="crops.js"></script>
+    <script src="app.js"></script>
+    <section>
+<!-- Other sections above -->
+ <section id="விற்பனைக்கு உள்ள பொருட்கள்" style="display:flex; gap:30px; justify-content:center; margin:40px 0;">
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="கோதுமை" id="கோதுமை">
+        <label for="கோதுமை" style="cursor:pointer;">
+            <img src="https://up.yimg.com/ib/th/id/OIP.NAh4IyhEIJTdg53rhiw-kQHaFj?pid=Api&rs=1&c=1&qlt=95&w=114&h=85" alt="கோதுமை" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">கோதுமை</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="மக்காச்சோளம்" id="மக்காச்சோளம்">
+        <label for="மக்காச்சோளம்" style="cursor:pointer;">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.2T8L9rM1hpovQilcYSkN0AHaFG?pid=Api&P=0&h=180" alt="மக்காச்சோளம்" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">மக்காச்சோளம்</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="தக்காளி" id="தக்காளி" >
+        <label for="தக்காளி" style="cursor:pointer;">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.HnAGW793faM_3a5CZmDQ-QHaEK?pid=Api&P=0&h=180" alt="தக்காளி" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">தக்காளி</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="வெங்காயம்" id="வெங்காயம்">
+        <label for="வெங்காயம்" style="cursor:pointer;">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.TCJNrk0qlu9tFXpNQNWjiwHaE8?pid=Api&P=0&h=180" alt="வெங்காயம்" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">வெங்காயம்</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="பட்டாணி" id="பட்டாணி">
+        <label for="பட்டாணி" style="cursor:pointer;">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.xmwvre1m44bAT7ks-VXuoQHaD8?pid=Api&P=0&h=180" alt="பட்டாணி" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">பட்டாணி</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="மிளகாய்" id="மிளகாய்" >
+        <label for="மிளகாய்" style="cursor:pointer;">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.IqYD1LPz8FQJKD7ndIYTIgHaEM?pid=Api&P=0&h=180" alt="மிளகாய்" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">மிளகாய்</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="பூண்டு" id="பூண்டு" >
+        <label for="பூண்டு" style="cursor:pointer;">
+            <img src="https://tse4.mm.bing.net/th/id/OIP.9xERktEVRAYQrsfMn6TFgQHaFq?pid=Api&P=0&h=180" alt="பூண்டு" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">பூண்டு</div>
+        </label>
+    </div>
+    <div class="food-item" style="text-align:center;">
+        <input type="radio" name="food" value="வெண்டைக்காய்" id="வெண்டைக்காய்">
+        <label for="வெண்டைக்காய்" style="cursor:pointer;">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.h_vt3tSt_0M3y4rrN-ZQFQHaE8?pid=Api&P=0&h=180" alt="வெண்டைக்காய்" class="food-image" style="width:120px; height:90px; object-fit:cover; border-radius:10px; box-shadow:0 2px 8px #ccc;">
+            <div style="margin-top:8px; font-weight:bold;">வெண்டைக்காய்</div>
+        </label>
+    </div>
+</section>
+    <button type="button" onclick="addToCart()" style="display:block; margin:0 auto 40px auto; background:#388e3c; color:#fff; padding:10px 30px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">கார்ட்டில் சேர்</button>
+<section id="contact">
+    <h2>எங்களை தொடர்பு கொள்ள</h2>
+    <form id="contact-form">
+        <label for="name">உங்கள் பெயர்:</label>
+        <input type="text" id="name" name="name" required>
+        <label>அளவு (கிலோ/பை):</label>
+        <input type="text" id="productQty" required placeholder="எகா: 50"><br><br>
+        <label>உங்கள் தொடர்பு எண்:</label>
+        <input type="text" id="farmerContact" required placeholder="மொபைல்"><br><br>
+        <label>முகவரி:</label>
+        <input type="text" id="address" name="address" required placeholder="உங்கள் முகவரி"><br><br>
+        <label for="message">செய்தி:</label>
+        <textarea id="message" name="message" required></textarea>
+        <button type="submit" style="background:#388e3c; color:#fff; padding:8px 20px; border:none; border-radius:20px; font-size:1em; cursor:pointer;">
+            அனுப்பு
+    
+    </form>
+</section>
+<div id="orderNotification" style="display:none; position:fixed; top:30px; left:50%; transform:translateX(-50%); background:#388e3c; color:#fff; padding:18px 32px; border-radius:10px; font-size:1.3em; z-index:9999; box-shadow:0 2px 12px #2228;">
+    🛒 ஆர்டர் வெற்றிகரமாக பதிவு செய்யப்பட்டது!
+</div>
+</body>
+</html>
+
+<footer>
+    <p>&copy; ரசாயனம் இல்லை, எல்லா பயிர்களும் இயற்கையாகவே நம்மால் அறுவடை செய்யப்படுகின்றன.</p>
+</footer>
+<script src="app.js"></script>
